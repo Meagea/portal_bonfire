@@ -6,6 +6,7 @@ from flask import Flask, jsonify, request, send_from_directory
 from werkzeug.exceptions import BadRequest, HTTPException
 
 from .auth import CALLBACK_PATH, LOGIN_PATH, SESSION_SECONDS, Auth, fetch_discord
+from .database import postgres_url
 from .store import Store
 from .workflows import ROOT, RequestError
 
@@ -33,7 +34,7 @@ def create_app(demo=False, port=None, env=None, fetcher=fetch_discord):
         raise ValueError("A porta deve estar entre 1 e 65535.")
     auth = Auth(demo, env, fetcher)
     database = env.get("BONFIRE_DB") or ROOT / "data" / ("bonfire.sqlite" if demo else "bonfire-discord.sqlite")
-    store = Store(database, seed=demo and env.get("BONFIRE_DEMO") != "0")
+    store = Store(database, seed=demo and env.get("BONFIRE_DEMO") != "0", url=postgres_url(env, demo))
     dist = ROOT / "dist"
     app = Flask(__name__, static_folder=None)
     app.config.update(MAX_CONTENT_LENGTH=MAX_BODY_SIZE, BONFIRE_PORT=port)

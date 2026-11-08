@@ -1,6 +1,6 @@
 # Central Bonfire
 
-Painel de atendimento do Bonfire Tales com servidor em **Python** (Flask e Waitress), interface em **React** e dados persistidos em **SQLite**. O Node.js é usado na compilação da interface.
+Painel de atendimento do Bonfire Tales com servidor em **Python** (Flask e Waitress), interface em **React** e suporte a **PostgreSQL** e **SQLite**. O Node.js é usado na compilação da interface.
 
 ## Rodar localmente
 
@@ -52,7 +52,21 @@ Cada fila aparece dentro da área responsável. Quem tem um cargo abre diretamen
 
 O painel usa os escopos `identify` e `guilds.members.read` para identificar a conta e conferir os cargos por ID. A API valida os cargos e reconsulta o Discord após 30 segundos, quando houver uma nova requisição. A sessão dura até oito horas ou até o token expirar. [Documentação OAuth2 do Discord](https://docs.discord.com/developers/topics/oauth2)
 
-O servidor roda em loopback. O modo Discord usa `data/bonfire-discord.sqlite` e o modo demonstração usa `data/bonfire.sqlite`, com exemplos fictícios. Para iniciar uma demonstração com outro banco vazio no PowerShell:
+## Banco de dados e migração para PostgreSQL
+
+1. Na instância PostgreSQL, crie um banco UTF-8 dedicado à Central e use uma credencial própria. O painel cria as tabelas no esquema `bonfire_central`. A credencial precisa ser proprietária desse esquema ou ter permissão para criá-lo.
+2. Atualize as dependências com `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`. Preencha `BONFIRE_DATABASE_URL` no `.env` com a conexão do banco da Central, no formato `postgresql://usuario:senha@servidor:5432/bonfire_central`. Em uma conexão remota, use os parâmetros TLS do provedor. A variável `BONFIRE_DEMO_DATABASE_URL` configura um banco separado para a demonstração.
+3. Se já houver solicitações em SQLite, faça uma cópia de segurança e interrompa as gravações na origem durante a troca. Com o destino vazio, execute:
+
+```powershell
+.\.venv\Scripts\python.exe -m server.migrate_postgres --sqlite .\data\bonfire-discord.sqlite
+```
+
+Use o caminho de origem que corresponde à instalação. Para importar a demonstração, passe `--demo --sqlite .\data\bonfire.sqlite` e preencha `BONFIRE_DEMO_DATABASE_URL`. A importação mantém os IDs, os vínculos, as versões e o histórico. A origem é aberta em modo somente leitura. Repetir a importação do mesmo conjunto no mesmo banco confere os registros sem duplicá-los. Um destino com dados diferentes é recusado.
+
+4. Confira as contagens exibidas pelo comando, inicie o servidor Python e verifique uma solicitação antiga e seu histórico.
+
+Quando a URL PostgreSQL do modo escolhido estiver vazia, o painel usa SQLite. O modo Discord usa `data/bonfire-discord.sqlite` e a demonstração usa `data/bonfire.sqlite`, com exemplos fictícios. Para iniciar uma demonstração SQLite com outro banco vazio no PowerShell:
 
 ```powershell
 New-Item -ItemType Directory -Path data -Force | Out-Null
@@ -60,3 +74,5 @@ $env:BONFIRE_DB = 'data/teste.sqlite'
 $env:BONFIRE_DEMO = '0'
 .\.venv\Scripts\python.exe -m server --demo
 ```
+
+Para rodar os testes, use `.\.venv\Scripts\python.exe -m unittest discover -s tests -v`. Para incluir o teste PostgreSQL, defina `BONFIRE_TEST_DATABASE_URL` com um banco de teste vazio.
