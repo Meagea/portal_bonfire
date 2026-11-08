@@ -1,17 +1,30 @@
 # Central Bonfire
 
-Painel local de atendimento do Bonfire Tales em **React**, com **Vite**, API em **Node.js** e dados persistidos em **SQLite**.
+Painel de atendimento do Bonfire Tales com servidor em **Python** (Flask e Waitress), interface em **React** e dados persistidos em **SQLite**. O Node.js é usado na compilação da interface.
 
 ## Rodar localmente
 
-Com Node.js 24 ou superior, execute nesta pasta:
+Com Python 3.12 ou superior, execute nesta pasta:
 
 ```powershell
-npm.cmd install
-npm.cmd run dev
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Abra [http://127.0.0.1:5173](http://127.0.0.1:5173). Fora do Windows, use `npm`. O botão **Simular cargos** permite escolher um ou vários cargos de teste. Para usar o build em demonstração, execute `npm run build` e `npm run demo`.
+Se precisar gerar a pasta `dist/`, use Node.js 24 ou superior uma vez para compilar a interface:
+
+```powershell
+npm.cmd ci
+npm.cmd run build
+```
+
+Com `dist/` pronta, inicie o painel em demonstração:
+
+```powershell
+.\.venv\Scripts\python.exe -m server --demo
+```
+
+Abra [http://127.0.0.1:5173](http://127.0.0.1:5173). O botão **Simular cargos** permite escolher um ou vários cargos de teste. Fora do Windows, use `.venv/bin/python` e `npm`. Durante alterações no React, `npm run dev` recompila a interface em segundo plano enquanto o servidor Python roda em outro terminal. Recarregue a página após uma compilação.
 
 ## Fluxos disponíveis
 
@@ -33,11 +46,11 @@ Cada fila aparece dentro da área responsável. Quem tem um cargo abre diretamen
 ## Entrar com Discord
 
 1. Crie ou selecione uma aplicação no [Discord Developer Portal](https://discord.com/developers/applications).
-2. Registre `http://127.0.0.1:5173/api/auth/discord/callback` em **OAuth2 → Redirects** para validar localmente. Para uso compartilhado, registre a URL HTTPS pública com o mesmo caminho e encaminhe o tráfego por um proxy reverso ao Node local, preservando o cabeçalho `Host`.
+2. Registre `http://127.0.0.1:5173/api/auth/discord/callback` em **OAuth2 → Redirects** para validar localmente. Para uso compartilhado, registre a URL HTTPS pública com o mesmo caminho e encaminhe o tráfego por um proxy reverso ao servidor Python local, preservando o cabeçalho `Host`.
 3. Copie `.env.example` para `.env`. Preencha o ID e o segredo da aplicação, o ID do servidor Bonfire e os IDs dos cinco cargos. Use a mesma URL de retorno registrada na aplicação.
-4. Execute `npm.cmd run build` e `npm.cmd start`. Abra o endereço configurado e entre com Discord.
+4. Com `dist/` pronta, execute `.\.venv\Scripts\python.exe -m server`. Abra o endereço configurado e entre com Discord.
 
-O painel usa os escopos `identify` e `guilds.members.read` para identificar a conta e conferir os cargos por ID. O Node valida os cargos na API e reconsulta o Discord após 30 segundos, quando houver uma nova requisição. A sessão dura até oito horas ou até o token expirar. [Documentação OAuth2 do Discord](https://docs.discord.com/developers/topics/oauth2)
+O painel usa os escopos `identify` e `guilds.members.read` para identificar a conta e conferir os cargos por ID. A API valida os cargos e reconsulta o Discord após 30 segundos, quando houver uma nova requisição. A sessão dura até oito horas ou até o token expirar. [Documentação OAuth2 do Discord](https://docs.discord.com/developers/topics/oauth2)
 
 O servidor roda em loopback. O modo Discord usa `data/bonfire-discord.sqlite` e o modo demonstração usa `data/bonfire.sqlite`, com exemplos fictícios. Para iniciar uma demonstração com outro banco vazio no PowerShell:
 
@@ -45,5 +58,5 @@ O servidor roda em loopback. O modo Discord usa `data/bonfire-discord.sqlite` e 
 New-Item -ItemType Directory -Path data -Force | Out-Null
 $env:BONFIRE_DB = 'data/teste.sqlite'
 $env:BONFIRE_DEMO = '0'
-npm.cmd run dev
+.\.venv\Scripts\python.exe -m server --demo
 ```

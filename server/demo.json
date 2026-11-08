@@ -1,0 +1,92 @@
+[
+  [
+    "ficha",
+    "Ajustar bônus de proficiência",
+    "Ivo Pedrabrasa",
+    "Lia Vale",
+    "reviewing",
+    3,
+    true,
+    "A ficha atual está somando o bônus de proficiência duas vezes na perícia Atletismo. Conferir o total e registrar a correção."
+  ],
+  [
+    "ticket",
+    "Acesso à sala da próxima mesa",
+    "",
+    "Davi Faria",
+    "waiting",
+    7,
+    true,
+    "O jogador confirmou presença, mas ainda não consegue visualizar a sala da próxima mesa."
+  ],
+  [
+    "historia",
+    "Os sinos de Caldra",
+    "Elara dos Sinos",
+    "Lia Vale",
+    "reviewing",
+    11,
+    false,
+    "Elara viaja coletando histórias sobre um sino desaparecido de sua aldeia. Gostaria de validar a origem da personagem e deixar em aberto o destino do sino."
+  ],
+  [
+    "ficha",
+    "Revisar pontos de vida do nível 4",
+    "Nym Cinzavento",
+    "Bia Mello",
+    "new",
+    24,
+    false,
+    "A progressão para o nível 4 ficou pendente. Conferir o cálculo de pontos de vida anotado na ficha."
+  ],
+  [
+    "historia",
+    "O juramento da lanterna",
+    "Taren Velaluz",
+    "Caio Reis",
+    "reviewing",
+    29,
+    true,
+    "Taren fez um juramento ao seu antigo grupo de viajantes. A história propõe um vínculo de personagem para o Loremaster avaliar."
+  ],
+  [
+    "ticket",
+    "Dúvida sobre inscrição em missão",
+    "Ivo Pedrabrasa",
+    "Lia Vale",
+    "new",
+    31,
+    false,
+    "O jogador quer saber como confirmar inscrição em uma missão após mudar o horário de disponibilidade."
+  ],
+  [
+    "ficha",
+    "Registrar equipamento da última mesa",
+    "Sera Vento-Sul",
+    "Ana Dias",
+    "done",
+    44,
+    true,
+    "Conferir o equipamento recebido conforme o registro da última mesa."
+  ],
+  [
+    "ticket",
+    "Atualização do nome de exibição",
+    "",
+    "Ana Dias",
+    "done",
+    58,
+    true,
+    "A jogadora solicitou a atualização do nome que aparece no cadastro."
+  ],
+  [
+    "historia",
+    "Cartas para o norte",
+    "Nym Cinzavento",
+    "Bia Mello",
+    "waiting",
+    70,
+    true,
+    "Nym guarda cartas de uma expedição familiar e pretende encontrar os viajantes quando começar a jogar."
+  ]
+]
